@@ -1,5 +1,7 @@
+import "@radix-ui/themes/styles.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Theme, ThemePanel } from "@radix-ui/themes";
 import "./globals.css";
 import NavBar from "./NavBar";
 
@@ -28,10 +30,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <NavBar />
-        <main>
-          {children}
-        </main>
+        <Theme accentColor="violet">
+          <NavBar />
+          <main className="p-5">
+            {children}
+          </main>
+          {/* <ThemePanel/> */}
+        </Theme>
       </body>
     </html>
   );
